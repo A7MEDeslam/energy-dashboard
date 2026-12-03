@@ -1,0 +1,792 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0E121B">
+  <title>Energy Dashboard · GenieSys</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <svg class="svg-library" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/></symbol>
+    <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2 4 13h6l-1 9 11-13h-6l-1-7Z"/></symbol>
+    <symbol id="i-activity" viewBox="0 0 24 24"><path d="M3 12h4l3-8 4 16 3-8h4"/></symbol>
+    <symbol id="i-wrench" viewBox="0 0 24 24"><path d="M14.7 6.3a5 5 0 0 0-6.4 6.4L3 18l3 3 5.3-5.3a5 5 0 0 0 6.4-6.4L14 13l-3-3 3.7-3.7Z"/></symbol>
+    <symbol id="i-pill" viewBox="0 0 24 24"><path d="m8 4 12 12a4.2 4.2 0 0 1-6 6L2 10a4.2 4.2 0 0 1 6-6Z"/><path d="m7 15 8-8"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/><path d="m10 7 7 0v7M7 10v7h7"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18M7 14h3M7 17h3M14 14h3"/></symbol>
+    <symbol id="i-box" viewBox="0 0 24 24"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3Z"/><path d="m4.5 7.8 7.5 4.4 7.5-4.4M12 12.2V21"/></symbol>
+    <symbol id="i-clipboard" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4.5h6a1.5 1.5 0 0 0-1.5-1.5h-3A1.5 1.5 0 0 0 9 4.5ZM9 10h6M9 14h6M9 18h3"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 19V5M4 19h17"/><path d="m7 15 4-4 3 2 5-6"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9ZM10 21h4"/></symbol>
+    <symbol id="i-monitor" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></symbol>
+    <symbol id="i-filter" viewBox="0 0 24 24"><path d="M4 5h16l-6 7v6l-4 2v-8L4 5Z"/></symbol>
+    <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="m12 3 1.5 5.5L19 10l-5.5 1.5L12 17l-1.5-5.5L5 10l5.5-1.5L12 3Z"/><path d="m19 15 .8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8L19 15Z"/></symbol>
+    <symbol id="i-gauge" viewBox="0 0 24 24"><path d="M4.5 18a9 9 0 1 1 15 0"/><path d="m12 13 4-4M7 18h10"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m7 10 5 5 5-5"/></symbol>
+    <symbol id="i-exit" viewBox="0 0 24 24"><path d="M10 17l5-5-5-5M15 12H3"/><path d="M12 3h6a3 3 0 0 1 3 3v12a3 3 0 0 1-3 3h-6"/></symbol>
+  </svg>
+
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Main navigation">
+      <div class="brand">GENIESYS</div>
+      <nav class="side-scroll">
+        <div class="nav-group">
+          <a class="nav-link is-disabled" tabindex="-1" aria-disabled="true" href="#" aria-label="Overview"><svg class="icon"><use href="#i-grid"/></svg><span>Overview</span></a>
+          <a class="nav-link active" href="#" aria-current="page"><svg class="icon"><use href="#i-bolt"/></svg><span>Energy</span></a>
+          <a class="nav-link is-disabled" tabindex="-1" aria-disabled="true" href="#"><svg class="icon"><use href="#i-activity"/></svg><span>Scada Live</span></a>
+          <a class="nav-link is-disabled" tabindex="-1" aria-disabled="true" href="#"><svg class="icon"><use href="#i-wrench"/></svg><span>Operation</span></a>
+        </div>
+        <div class="nav-group"><div class="nav-heading">Expert</div><a class="nav-link is-disabled" tabindex="-1" aria-disabled="true" href="#"><svg class="icon"><use href="#i-pill"/></svg><span>Batarji Overview</span></a></div>
+        <div class="nav-group"><div class="nav-heading">Production</div>
+          <a class="nav-link is-disabled" tabindex="-1" aria-disabled="true" href="#"><svg class="icon"><use href="#i-clipboard"/></svg><span>Batch Management</span></a>
+          <a class="nav-link is-disabled" tabindex="-1" aria-disabled="true" href="#"><svg class="icon"><use href="#i-calendar"/></svg><span>Planning</span></a>
+          <a class="nav-link is-disabled" tabindex="-1" aria-disabled="true" href="#"><svg class="icon"><use href="#i-box"/></svg><span>Assets</span></a>
+        </div>
+        <div class="nav-group"><div class="nav-heading">Tasks</div><a class="nav-link is-disabled" tabindex="-1" aria-disabled="true" href="#"><svg class="icon"><use href="#i-clipboard"/></svg><span>Maintenance Request</span></a></div>
+        <div class="nav-group"><div class="nav-heading">Reports</div><a class="nav-link is-disabled" tabindex="-1" aria-disabled="true" href="#"><svg class="icon"><use href="#i-chart"/></svg><span>Report</span></a></div>
+        <div class="nav-group"><div class="nav-heading">Intelligence</div>
+          <a class="nav-link is-disabled" tabindex="-1" aria-disabled="true" href="#"><svg class="icon"><use href="#i-bell"/></svg><span>Alarm &amp; Alert</span></a>
+          <a class="nav-link is-disabled" tabindex="-1" aria-disabled="true" href="#"><svg class="icon"><use href="#i-chart"/></svg><span>Analytics</span></a>
+          <a class="nav-link is-disabled" tabindex="-1" aria-disabled="true" href="#"><svg class="icon"><use href="#i-monitor"/></svg><span>Signage</span></a>
+        </div>
+      </nav>
+      <div class="profile">
+        <div class="avatar" aria-hidden="true">AG</div>
+        <div class="profile-copy"><div class="profile-name">Anwar Gal</div><div class="profile-email">asden5970@gmail.com</div></div>
+        <svg class="icon profile-exit" aria-hidden="true"><use href="#i-exit"/></svg>
+      </div>
+    </aside>
+
+    <div class="main-shell">
+      <header class="topbar">
+        <div class="page-title-wrap"><div class="breadcrumbs">MES&nbsp; · &nbsp;Main</div><h1>Energy Dashboard</h1></div>
+        <div class="topbar-actions">
+          <span class="status-pill"><span class="status-dot"></span>Live</span>
+          <span class="enterprise-pill">Enterprise</span>
+          <button class="ai-button" type="button"><svg class="icon icon-sm"><use href="#i-sparkle"/></svg>AI</button>
+          <span class="clock">10:06:04</span>
+          <button class="icon-button" type="button" aria-label="Notifications"><svg class="icon"><use href="#i-bell"/></svg><span class="notification-dot"></span></button>
+          <div class="user-badge" aria-label="User AG">AG</div>
+        </div>
+      </header>
+      <div class="filter-strip"><svg class="icon icon-sm"><use href="#i-filter"/></svg><span>FILTERS</span></div>
+
+      <main class="page-content">
+        <div class="dashboard-tabs" role="tablist" aria-label="Resource dashboards">
+          <button class="dashboard-tab" id="tab-power" type="button" role="tab" aria-selected="true" aria-controls="panel-power" tabindex="0">Power</button>
+          <button class="dashboard-tab" id="tab-water" type="button" role="tab" aria-selected="false" aria-controls="panel-water" tabindex="-1">Water</button>
+        </div>
+
+        <section class="dashboard-panel water-panel" id="panel-water" role="tabpanel" aria-labelledby="tab-water" hidden>
+          <div class="water-view-header">
+            <div>
+              <h2>Water Management</h2>
+              <p>Tank level and water temperature</p>
+            </div>
+            
+          </div>
+
+          <div class="water-dashboard-grid">
+            <article class="card water-card tank-card" aria-labelledby="water-tank-title">
+              <div class="card-heading">
+                <div><h2 id="water-tank-title">Water Tank</h2><p>Current fill level</p></div>
+              </div>
+              <div class="tank-card-body">
+                <div class="tank-illustration">
+                  <div class="tank-visual" style="--water-level: 62%" role="img" aria-label="Water tank filled to 62 percent">
+                    <div class="tank-supports" aria-hidden="true"><span></span><span></span></div>
+                    <div class="tank-vessel" aria-hidden="true">
+                      <div class="tank-window">
+                        <div class="tank-water"><span class="water-glint"></span></div>
+                      </div>
+                    </div>
+                    <div class="tank-sensor sensor-high" aria-hidden="true"><i></i><span>SENS HIGH</span></div>
+                    <div class="tank-sensor sensor-low" aria-hidden="true"><i></i><span>SENS LOW</span></div>
+                  </div>
+                </div>
+                <div class="tank-level-summary">
+                  <span class="metric-label">Tank level</span>
+                  <strong class="tank-level-value">62<span>%</span></strong>
+                  <p>of tank capacity</p>
+                  <div class="tank-level-meter" role="img" aria-label="62 percent of tank capacity"><span style="width: 62%"></span></div>
+                  <div class="tank-level-range"><span>0%</span><span>100%</span></div>
+                </div>
+              </div>
+            </article>
+
+            <article class="card water-card temperature-card" aria-labelledby="water-temperature-title">
+              <div class="card-heading">
+                <div><h2 id="water-temperature-title">Water Temperature</h2><p>Temperature status by range</p></div>
+              </div>
+              <div class="temperature-content">
+                <div class="temperature-reading">
+                  <div>
+                    <span class="metric-label">Current temperature</span>
+                    <strong class="temperature-value">50<span>&deg;C</span></strong>
+                  </div>
+                  <span class="temperature-status">Normal</span>
+                </div>
+                <div class="temperature-gauge-layout">
+                  <div class="temperature-state-list" aria-label="Temperature ranges">
+                    <div class="temperature-state-row high-state"><span class="temperature-state-dot"></span><span><strong>High</strong><small>Above 55&deg;C</small></span></div>
+                    <div class="temperature-state-row normal-state is-current"><span class="temperature-state-dot"></span><span><strong>Normal</strong><small>45-55&deg;C</small></span></div>
+                    <div class="temperature-state-row cold-state"><span class="temperature-state-dot"></span><span><strong>Cold</strong><small>Below 45&deg;C</small></span></div>
+                  </div>
+                  <div class="temperature-thermometer" role="img" aria-label="Temperature is 50 degrees Celsius in the normal range">
+                    <div class="temperature-thermometer-scale">
+                      <span class="thermometer-zone high-zone"></span>
+                      <span class="thermometer-zone normal-zone"></span>
+                      <span class="thermometer-zone cold-zone"></span>
+                    </div>
+                    <span class="temperature-thermometer-marker"></span>
+                  </div>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <div class="water-bottom-grid">
+            <article class="card tank-history-card" aria-labelledby="tank-history-title">
+              <div class="card-heading">
+                <div><h2 id="tank-history-title">Tank Level History</h2><p>Fill level over time</p></div>
+                <div class="trend-current-value"><span></span><small id="tank-history-current-label">Current</small><strong id="tank-history-current">62%</strong></div>
+              </div>
+              <div class="tank-history-filter-bar">
+                <div class="history-date-range">
+                  <label class="history-date-field" for="tank-history-from">From<input id="tank-history-from" type="date"></label>
+                  <label class="history-date-field" for="tank-history-to">To<input id="tank-history-to" type="date"></label>
+                </div>
+                <span class="history-range-note">Readings available: today only</span>
+              </div>
+              <div class="tank-history-chart-wrap">
+                <svg id="tank-history-chart" class="tank-history-chart" viewBox="0 0 800 280" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Sample tank level trend from 44 percent at 08:00 to 62 percent at 11:00">
+                <defs>
+                  <linearGradient id="tank-history-gradient" x1="0" x2="0" y1="0" y2="1">
+                    <stop offset="0%" stop-color="#2785C0" stop-opacity=".20"/>
+                    <stop offset="100%" stop-color="#2785C0" stop-opacity="0"/>
+                  </linearGradient>
+                </defs>
+                <g class="gridlines">
+                  <path d="M70 28H784M70 76H784M70 124H784M70 172H784M70 220H784"/>
+                </g>
+                <g class="axis-labels">
+                  <text data-y-tick="4" x="56" y="31" text-anchor="end">100%</text>
+                  <text data-y-tick="3" x="56" y="79" text-anchor="end">75%</text>
+                  <text data-y-tick="2" x="56" y="127" text-anchor="end">50%</text>
+                  <text data-y-tick="1" x="56" y="175" text-anchor="end">25%</text>
+                  <text data-y-tick="0" x="56" y="223" text-anchor="end">0%</text>
+                  <text x="70" y="245" text-anchor="middle">08:00</text>
+                  <text x="308" y="245" text-anchor="middle">09:00</text>
+                  <text x="546" y="245" text-anchor="middle">10:00</text>
+                  <text x="784" y="245" text-anchor="middle">11:00</text>
+                </g>
+                <text class="tank-history-axis-title" id="tank-history-y-title" x="18" y="124" text-anchor="middle" transform="rotate(-90 18 124)">Fill level (%)</text>
+                <text class="tank-history-axis-title" x="427" y="272" text-anchor="middle">Time</text>
+                <path class="tank-history-area" id="tank-history-area"></path>
+                <path class="tank-history-line" id="tank-history-line"></path>
+                <line class="tank-history-hover-line" id="tank-history-hover-line" hidden></line>
+                <text class="tank-history-value-label" id="tank-history-value-label" x="774" y="86" text-anchor="end">62%</text>
+                <g class="tank-history-points" id="tank-history-points"></g>
+              </svg>
+                <div class="tank-chart-tooltip" id="tank-chart-tooltip" role="tooltip" hidden>
+                  <span id="tank-chart-tooltip-time"></span>
+                  <strong id="tank-chart-tooltip-value"></strong>
+                </div>
+                <div class="tank-history-no-data" id="tank-history-no-data" role="status" hidden>No readings are available for this date range.</div>
+              </div>
+            </article>
+
+            <article class="card tank-alarms-card" aria-labelledby="tank-alarms-title">
+                <div class="card-heading">
+                <div><h2 id="tank-alarms-title">Tank Alarms</h2><p>High temperature and low-level events</p></div>
+                <span class="alarm-count"><i></i>0 Active</span>
+              </div>
+              <div class="tank-alarm-list">
+                <button class="tank-alarm-row tank-alarm-button" type="button" data-alarm-type="temperature" data-event-time="09:30" data-event-value="58">
+                  <span class="alarm-rule-marker temperature-marker"></span>
+                  <span class="alarm-rule-copy"><strong>High temperature</strong><span>09:30 · Above 55&deg;C</span></span>
+                  <span class="alarm-state-resolved">Resolved</span>
+                  <small class="alarm-event-reading">Event value <strong>58&deg;C</strong></small>
+                </button>
+                <button class="tank-alarm-row tank-alarm-button" type="button" data-alarm-type="level" data-event-time="10:00" data-event-value="8">
+                  <span class="alarm-rule-marker level-marker"></span>
+                  <span class="alarm-rule-copy"><strong>Low water level</strong><span>10:00 · At or below 10%</span></span>
+                  <span class="alarm-state-resolved">Resolved</span>
+                  <small class="alarm-event-reading">Event value <strong>8%</strong></small>
+                </button>
+              </div>
+              <p class="alarm-instruction-note">Select an alarm to view its details</p>
+            </article>
+          </div>
+        </section>
+
+        <section class="dashboard-panel power-panel" id="panel-power" role="tabpanel" aria-labelledby="tab-power">
+        <section class="card intro-card" aria-labelledby="energy-management">
+          <div class="intro-copy"><h2 id="energy-management">Energy Management</h2><p>Factory energy, power quality and top consumers</p></div>
+          <div class="filters" aria-label="Energy filters">
+            <div class="filter-field"><span>Factory</span><div class="select-control">Batterjee Factory<svg class="icon icon-sm"><use href="#i-chevron"/></svg></div></div>
+            <div class="filter-field"><span>Transformer</span><div class="select-control">All transformers<svg class="icon icon-sm"><use href="#i-chevron"/></svg></div></div>
+            <div class="filter-field"><span>Line</span><div class="select-control">All lines<svg class="icon icon-sm"><use href="#i-chevron"/></svg></div></div>
+            <div class="filter-field"><span>Duration</span><div class="select-control">Current shift<svg class="icon icon-sm"><use href="#i-chevron"/></svg></div></div>
+          </div>
+        </section>
+
+        <section class="kpi-grid" aria-label="Energy summary">
+          <article class="card kpi-card energy"><div class="kpi-top"><span>Total Energy</span><span class="kpi-icon"><svg class="icon icon-sm"><use href="#i-bolt"/></svg></span></div><strong>0</strong></article>
+          <article class="card kpi-card transformers"><div class="kpi-top"><span>Transformers</span><span class="kpi-icon"><svg class="icon icon-sm"><use href="#i-box"/></svg></span></div><strong>2</strong><p><span class="online">0 online</span>&nbsp; · &nbsp;<span class="offline">2 offline</span></p></article>
+          <article class="card kpi-card lines"><div class="kpi-top"><span>Lines</span><span class="kpi-icon"><svg class="icon icon-sm"><use href="#i-layers"/></svg></span></div><strong>1</strong><p><span class="online">0 online</span>&nbsp; · &nbsp;<span class="offline">1 offline</span></p></article>
+          <article class="card kpi-card"><div class="kpi-top"><span>Avg Power Factor</span><span class="kpi-icon"><svg class="icon icon-sm"><use href="#i-gauge"/></svg></span></div><strong>0</strong></article>
+        </section>
+
+        <section class="card heatmap-card" aria-labelledby="heatmap-title">
+          <div class="card-heading"><div><h2 id="heatmap-title">Factory Energy Heatmap</h2><p>Consumption intensity relative to the highest value in this view</p></div><div class="select-control compact-select">Lines<svg class="icon icon-sm"><use href="#i-chevron"/></svg></div></div>
+          <div class="heatmap-content">
+            <div class="heatmap-legend"><span><i class="legend-swatch low"></i>Low</span><span><i class="legend-swatch medium"></i>Medium</span><span><i class="legend-swatch high"></i>High</span><span><i class="legend-swatch none"></i>No reading</span></div>
+            <div class="heatmap-axis" aria-hidden="true"><span></span><span>08:00</span><span>09:00</span><span>10:00</span><span>11:00</span></div>
+            <div class="heatmap-row"><span class="heatmap-label">Batterjee Line 1</span><i class="heat-cell"></i><i class="heat-cell"></i><i class="heat-cell"></i><i class="heat-cell"></i></div>
+          </div>
+        </section>
+
+        <section class="chart-grid" aria-label="Energy consumption charts">
+          <article class="card chart-card">
+            <div class="card-heading"><div><h2>Energy Consumption Trends</h2><p>Per transformer · hourly</p></div></div>
+            <div class="chart-body">
+              <svg class="chart" viewBox="0 0 720 150" preserveAspectRatio="none" role="img" aria-label="Energy consumption is zero from 08:00 to 11:00">
+                <g class="gridlines"><path d="M28 24H708M28 60H708M28 96H708M28 132H708"/></g>
+                <g class="axis-labels"><text x="7" y="27">1</text><text x="2" y="63">0.5</text><text x="8" y="135">0</text><text x="24" y="148">08:00</text><text x="250" y="148">09:00</text><text x="476" y="148">10:00</text><text x="684" y="148">11:00</text></g>
+                <path class="line-primary" d="M34 132H708"/>
+              </svg>
+              <div class="chart-legend"><span><i class="legend-ring"></i>Bat_Tab1</span><span><i class="legend-ring green-ring"></i>AS1_L01</span></div>
+            </div>
+          </article>
+          <article class="card chart-card">
+            <div class="card-heading"><div><h2>Consumption by Level</h2><p>Per transformer · total for the period</p></div></div>
+            <div class="chart-body">
+              <svg class="chart" viewBox="0 0 720 150" preserveAspectRatio="none" role="img" aria-label="Consumption by transformer is zero">
+                <g class="gridlines"><path d="M30 24H708M30 60H708M30 96H708M30 132H708"/></g>
+                <g class="axis-labels"><text x="8" y="27">1</text><text x="3" y="63">0.5</text><text x="9" y="135">0</text><text x="182" y="148">Bat_Tab1</text><text x="535" y="148">AS1_L01</text></g>
+              </svg>
+            </div>
+          </article>
+        </section>
+
+        <section class="power-section" aria-labelledby="power-quality-title">
+          <div class="section-heading"><div><h2 id="power-quality-title">Power Quality</h2><p>Hourly averages for the filtered scope</p></div></div>
+          <div class="power-grid">
+            <article class="card power-card"><div class="card-heading"><div><h2>Harmonics Level</h2><p>Voltage THD</p></div></div><div class="empty-state">No data for the selected filters</div></article>
+            <article class="card power-card"><div class="card-heading"><div><h2>Voltage Stability</h2><p>Average voltage (V)</p></div></div><div class="chart-body"><svg class="chart" viewBox="0 0 440 150" preserveAspectRatio="none" role="img" aria-label="Average voltage is zero from 08:00 to 11:00"><g class="gridlines"><path d="M24 24H430M24 60H430M24 96H430M24 132H430"/></g><g class="axis-labels"><text x="2" y="27">1</text><text x="1" y="63">0.5</text><text x="3" y="135">0</text><text x="24" y="148">08:00</text><text x="152" y="148">09:00</text><text x="286" y="148">10:00</text><text x="406" y="148">11:00</text></g><path class="line-primary" d="M28 132H430"/></svg></div></article>
+            <article class="card power-card"><div class="card-heading"><div><h2>Current Fluctuation</h2><p>Average current (A)</p></div></div><div class="chart-body"><svg class="chart" viewBox="0 0 440 150" preserveAspectRatio="none" role="img" aria-label="Average current is zero from 08:00 to 11:00"><g class="gridlines"><path d="M24 24H430M24 60H430M24 96H430M24 132H430"/></g><g class="axis-labels"><text x="2" y="27">1</text><text x="1" y="63">0.5</text><text x="3" y="135">0</text><text x="24" y="148">08:00</text><text x="152" y="148">09:00</text><text x="286" y="148">10:00</text><text x="406" y="148">11:00</text></g><path class="line-primary" d="M28 132H430"/></svg></div></article>
+          </div>
+        </section>
+
+        <section class="card consumers-card" aria-labelledby="consumers-title">
+          <div class="card-heading"><div><h2 id="consumers-title">Top Energy Consumers</h2><p>Click a transformer to see its lines</p></div><div class="select-control compact-select">Top 5<svg class="icon icon-sm"><use href="#i-chevron"/></svg></div></div>
+          <div class="consumer-list">
+            <div class="consumer-row"><span class="rank">1</span><strong>Bat_Tab1</strong><span class="consumer-value">0 <span>0%</span></span><div class="progress-track"><i></i></div></div>
+            <div class="consumer-row"><span class="rank">2</span><strong>AS1_L01</strong><span class="consumer-value">0 <span>0%</span></span><div class="progress-track"><i></i></div></div>
+          </div>
+        </section>
+        </section>
+      </main>
+    </div>
+  </div>
+  <div class="alarm-drawer-backdrop" id="alarm-drawer-backdrop" hidden></div>
+  <aside class="alarm-details-drawer" id="alarm-details-drawer" role="dialog" aria-modal="true" aria-labelledby="alarm-details-title" hidden>
+    <div class="alarm-drawer-header">
+      <div><span class="alarm-drawer-kicker">Tank event</span><h2 id="alarm-details-title">Alarm details</h2></div>
+      <button class="alarm-drawer-close" id="alarm-drawer-close" type="button" aria-label="Close alarm details">&times;</button>
+    </div>
+    <div class="alarm-drawer-status">
+      <span class="alarm-rule-marker" id="alarm-details-marker"></span>
+      <span id="alarm-details-state">Resolved</span>
+      
+    </div>
+    <p class="alarm-drawer-summary" id="alarm-details-summary"></p>
+    <section class="alarm-trend-card" aria-labelledby="alarm-trend-heading">
+      <div class="alarm-trend-header">
+        <h3 id="alarm-trend-heading">Event trend</h3>
+        <span id="alarm-trend-metric">Water level (%)</span>
+      </div>
+      <svg class="alarm-trend-chart" id="alarm-trend-chart" viewBox="0 0 380 190" role="img" aria-label="Alarm event trend">
+        <defs>
+          <linearGradient id="alarm-trend-gradient" x1="0" x2="0" y1="0" y2="1">
+            <stop offset="0%" stop-color="#FB3748" stop-opacity=".22"/>
+            <stop offset="100%" stop-color="#FB3748" stop-opacity=".02"/>
+          </linearGradient>
+        </defs>
+        <g class="alarm-trend-grid">
+          <path d="M42 20H360M42 51H360M42 82H360M42 113H360M42 144H360"/>
+        </g>
+        <g class="alarm-trend-y-labels">
+          <text data-trend-tick="4" x="35" y="23" text-anchor="end">100%</text>
+          <text data-trend-tick="3" x="35" y="54" text-anchor="end">75%</text>
+          <text data-trend-tick="2" x="35" y="85" text-anchor="end">50%</text>
+          <text data-trend-tick="1" x="35" y="116" text-anchor="end">25%</text>
+          <text data-trend-tick="0" x="35" y="147" text-anchor="end">0%</text>
+        </g>
+        <g class="alarm-trend-x-labels">
+          <text x="42" y="163" text-anchor="middle">08:00</text>
+          <text x="148" y="163" text-anchor="middle">09:00</text>
+          <text x="254" y="163" text-anchor="middle">10:00</text>
+          <text x="360" y="163" text-anchor="middle">11:00</text>
+        </g>
+        <path class="alarm-trend-area" id="alarm-trend-area"></path>
+        <path class="alarm-trend-line" id="alarm-trend-line"></path>
+        <line class="alarm-trend-event-line" id="alarm-trend-event-line"></line>
+        <circle class="alarm-trend-event-point" id="alarm-trend-event-point" r="5"></circle>
+        <text class="alarm-trend-event-label" id="alarm-trend-event-label"></text>
+        <text class="alarm-trend-time-title" x="201" y="186" text-anchor="middle">Time</text>
+      </svg>
+    </section>
+    <dl class="alarm-details-list">
+      <div><dt>Event time</dt><dd id="alarm-details-time"></dd></div>
+      <div><dt>Recorded value</dt><dd id="alarm-details-value"></dd></div>
+      <div><dt>Alarm threshold</dt><dd id="alarm-details-threshold"></dd></div>
+      <div><dt>Current reading</dt><dd id="alarm-details-current"></dd></div>
+    </dl>
+    <p class="alarm-drawer-note">Example event details for the interface preview. Live event data will come from AB SCADA.</p>
+  </aside>
+  <script>
+    const dashboardTabs = [...document.querySelectorAll('[role="tab"]')];
+    const dashboardPanels = [...document.querySelectorAll('[role="tabpanel"]')];
+
+    function activateDashboardTab(tab, moveFocus = false) {
+      dashboardTabs.forEach((item) => {
+        const selected = item === tab;
+        item.setAttribute('aria-selected', String(selected));
+        item.tabIndex = selected ? 0 : -1;
+      });
+
+      dashboardPanels.forEach((panel) => {
+        panel.hidden = panel.id !== tab.getAttribute('aria-controls');
+      });
+
+      if (moveFocus) tab.focus();
+    }
+
+    dashboardTabs.forEach((tab, index) => {
+      tab.addEventListener('click', () => activateDashboardTab(tab));
+      tab.addEventListener('keydown', (event) => {
+        let nextIndex = index;
+        if (event.key === 'ArrowRight') nextIndex = (index + 1) % dashboardTabs.length;
+        else if (event.key === 'ArrowLeft') nextIndex = (index - 1 + dashboardTabs.length) % dashboardTabs.length;
+        else if (event.key === 'Home') nextIndex = 0;
+        else if (event.key === 'End') nextIndex = dashboardTabs.length - 1;
+        else return;
+        event.preventDefault();
+        activateDashboardTab(dashboardTabs[nextIndex], true);
+      });
+    });
+
+    const historyFrom = document.getElementById('tank-history-from');
+    const historyTo = document.getElementById('tank-history-to');
+    const historyChart = document.getElementById('tank-history-chart');
+    const historyNoData = document.getElementById('tank-history-no-data');
+    const historyRangeNote = document.querySelector('.history-range-note');
+    const historyChartWrap = document.querySelector('.tank-history-chart-wrap');
+    const historyValueLabel = document.getElementById('tank-history-value-label');
+    const historyArea = document.getElementById('tank-history-area');
+    const historyLine = document.getElementById('tank-history-line');
+    const historyHoverLine = document.getElementById('tank-history-hover-line');
+    const historyPointGroup = document.getElementById('tank-history-points');
+    const chartTooltip = document.getElementById('tank-chart-tooltip');
+    const chartTooltipTime = document.getElementById('tank-chart-tooltip-time');
+    const chartTooltipValue = document.getElementById('tank-chart-tooltip-value');
+    const alarmButtons = [...document.querySelectorAll('.tank-alarm-button')];
+    const alarmDrawer = document.getElementById('alarm-details-drawer');
+    const alarmBackdrop = document.getElementById('alarm-drawer-backdrop');
+    const alarmDrawerClose = document.getElementById('alarm-drawer-close');
+    let lastAlarmTrigger = null;
+    const historyPlot = { left: 70, right: 784, top: 28, bottom: 220 };
+    let renderedHistoryPoints = [];
+    const svgNamespace = 'http://www.w3.org/2000/svg';
+    const localDateValue = (date) => {
+      const localDate = new Date(date.getTime() - date.getTimezoneOffset() * 60000);
+      return localDate.toISOString().slice(0, 10);
+    };
+    const sampleDate = localDateValue(new Date());
+    const sampleDateLabel = new Intl.DateTimeFormat('en-GB', {
+      day: '2-digit', month: 'short', year: 'numeric'
+    }).format(new Date(`${sampleDate}T00:00:00`));
+
+    historyFrom.value = sampleDate;
+    historyTo.value = sampleDate;
+    historyRangeNote.textContent = `Readings available: ${sampleDateLabel} only`;
+    const tankLevelReadings = [
+      { time: '08:00', value: 44 }, { time: '08:30', value: 48 },
+      { time: '09:00', value: 54 }, { time: '09:30', value: 51 },
+      { time: '10:00', value: 57 }, { time: '10:30', value: 59 },
+      { time: '11:00', value: 62 }
+    ];
+
+    function buildHistoryLine(points) {
+      if (!points.length) return '';
+      let path = `M ${points[0].x} ${points[0].y}`;
+      for (let index = 1; index < points.length; index += 1) {
+        const previous = points[index - 1];
+        const current = points[index];
+        const midpoint = (previous.x + current.x) / 2;
+        path += ` C ${midpoint} ${previous.y}, ${midpoint} ${current.y}, ${current.x} ${current.y}`;
+      }
+      return path;
+    }
+
+    function renderHistory() {
+      const plot = historyPlot;
+      const points = tankLevelReadings.map((point, index) => ({
+        ...point,
+        x: plot.left + index * (plot.right - plot.left) / (tankLevelReadings.length - 1),
+        y: plot.bottom - point.value / 100 * (plot.bottom - plot.top)
+      }));
+      const linePath = buildHistoryLine(points);
+      const first = points[0];
+      const last = points[points.length - 1];
+      renderedHistoryPoints = points;
+
+      historyChart.setAttribute('aria-label', `Tank fill level, sample readings from ${first.value} percent at ${first.time} to ${last.value} percent at ${last.time}`);
+      historyValueLabel.textContent = `${last.value}%`;
+      historyValueLabel.setAttribute('y', String(Math.max(plot.top + 16, last.y - 13)));
+      historyArea.setAttribute('d', `${linePath} L ${last.x} ${plot.bottom} L ${first.x} ${plot.bottom} Z`);
+      historyLine.setAttribute('d', linePath);
+
+      historyPointGroup.replaceChildren();
+      points.forEach((point) => {
+        const circle = document.createElementNS(svgNamespace, 'circle');
+        circle.setAttribute('cx', String(point.x));
+        circle.setAttribute('cy', String(point.y));
+        circle.setAttribute('r', '4');
+        circle.setAttribute('tabindex', '0');
+        circle.setAttribute('aria-label', `${sampleDateLabel}, ${point.time}, ${point.value} percent`);
+        circle.dataset.time = point.time;
+        const tooltip = document.createElementNS(svgNamespace, 'title');
+        tooltip.textContent = `${sampleDateLabel} · ${point.time} · ${point.value}%`;
+        circle.append(tooltip);
+        circle.addEventListener('focus', () => showChartTooltip(point));
+        circle.addEventListener('blur', hideChartTooltip);
+        historyPointGroup.append(circle);
+      });
+      historyHoverLine.toggleAttribute('hidden', true);
+    }
+
+    function showChartTooltip(point, pointerEvent) {
+      const wrapperRect = historyChartWrap.getBoundingClientRect();
+      let anchorX;
+      let anchorY;
+      if (pointerEvent && Number.isFinite(pointerEvent.clientX) && pointerEvent.clientX !== 0) {
+        anchorX = pointerEvent.clientX;
+        anchorY = pointerEvent.clientY;
+      } else {
+        const svgPoint = historyChart.createSVGPoint();
+        svgPoint.x = point.x;
+        svgPoint.y = point.y;
+        const screenPoint = svgPoint.matrixTransform(historyChart.getScreenCTM());
+        anchorX = screenPoint.x;
+        anchorY = screenPoint.y;
+      }
+      chartTooltipTime.textContent = `${sampleDateLabel} · ${point.time}`;
+      chartTooltipValue.textContent = `Tank level: ${point.value}%`;
+      chartTooltip.hidden = false;
+      const tooltipRect = chartTooltip.getBoundingClientRect();
+      const maxLeft = Math.max(8, wrapperRect.width - tooltipRect.width - 8);
+      const maxTop = Math.max(8, wrapperRect.height - tooltipRect.height - 8);
+      const left = Math.min(Math.max(8, anchorX - wrapperRect.left + 12), maxLeft);
+      const top = Math.min(Math.max(8, anchorY - wrapperRect.top - tooltipRect.height - 12), maxTop);
+      chartTooltip.style.left = `${left}px`;
+      chartTooltip.style.top = `${top}px`;
+      historyHoverLine.setAttribute('x1', String(point.x));
+      historyHoverLine.setAttribute('x2', String(point.x));
+      historyHoverLine.setAttribute('y1', String(historyPlot.top));
+      historyHoverLine.setAttribute('y2', String(historyPlot.bottom));
+      historyHoverLine.toggleAttribute('hidden', false);
+      historyPointGroup.querySelectorAll('circle').forEach((circle) => {
+        circle.classList.toggle('is-hovered', circle.dataset.time === point.time);
+        circle.setAttribute('r', circle.dataset.time === point.time ? '6' : '4');
+      });
+    }
+
+    function handleHistoryPointerMove(event) {
+      if (historyChart.hidden || !renderedHistoryPoints.length) return hideChartTooltip();
+      const screenMatrix = historyChart.getScreenCTM();
+      if (!screenMatrix) return hideChartTooltip();
+      const cursor = historyChart.createSVGPoint();
+      cursor.x = event.clientX;
+      cursor.y = event.clientY;
+      const chartPosition = cursor.matrixTransform(screenMatrix.inverse());
+      const x = Math.max(historyPlot.left, Math.min(historyPlot.right, chartPosition.x));
+      const nearestPoint = renderedHistoryPoints.reduce((nearest, point) =>
+        Math.abs(point.x - x) < Math.abs(nearest.x - x) ? point : nearest
+      );
+      showChartTooltip(nearestPoint, event);
+    }
+
+    function hideChartTooltip() {
+      chartTooltip.hidden = true;
+      historyHoverLine.toggleAttribute('hidden', true);
+      historyPointGroup.querySelectorAll('circle').forEach((circle) => {
+        circle.classList.remove('is-hovered');
+        circle.setAttribute('r', '4');
+      });
+    }
+
+    historyChartWrap.addEventListener('pointermove', handleHistoryPointerMove);
+    historyChartWrap.addEventListener('pointerleave', hideChartTooltip);
+
+    function applyHistoryDateRange() {
+      const fromDate = historyFrom.value;
+      const toDate = historyTo.value;
+      const invalidRange = !fromDate || !toDate || fromDate > toDate;
+      const includesReadings = !invalidRange && fromDate <= sampleDate && toDate >= sampleDate;
+
+      historyChart.toggleAttribute('hidden', !includesReadings);
+      historyNoData.hidden = includesReadings;
+
+      if (!fromDate || !toDate) {
+        historyNoData.textContent = 'Select both a start date and an end date.';
+      } else if (fromDate > toDate) {
+        historyNoData.textContent = 'The end date must be on or after the start date.';
+      } else {
+        historyNoData.textContent = `No readings are available in this date range. Available readings: ${sampleDateLabel}.`;
+      }
+      if (includesReadings) renderHistory();
+      else hideChartTooltip();
+    }
+
+    historyFrom.addEventListener('change', applyHistoryDateRange);
+    historyTo.addEventListener('change', applyHistoryDateRange);
+    const alarmDetails = {
+      temperature: {
+        title: 'High temperature',
+        marker: 'temperature-marker',
+        summary: 'The tank temperature exceeded the high-temperature threshold. The reading later returned to the normal range.',
+        threshold: 'Above 55\u00B0C',
+        current: '50\u00B0C',
+        value: '58\u00B0C'
+      },
+      level: {
+        title: 'Low water level',
+        marker: 'level-marker',
+        summary: 'The tank level dropped below the low-level threshold. The level later recovered.',
+        threshold: 'At or below 10%',
+        current: '62%',
+        value: '8%'
+      }
+    };
+    const drawerFields = {
+      title: document.getElementById('alarm-details-title'),
+      marker: document.getElementById('alarm-details-marker'),
+      summary: document.getElementById('alarm-details-summary'),
+      time: document.getElementById('alarm-details-time'),
+      value: document.getElementById('alarm-details-value'),
+      threshold: document.getElementById('alarm-details-threshold'),
+      current: document.getElementById('alarm-details-current')
+    };
+    const alarmTrendMetric = document.getElementById('alarm-trend-metric');
+    const alarmTrendChart = document.getElementById('alarm-trend-chart');
+    const alarmTrendArea = document.getElementById('alarm-trend-area');
+    const alarmTrendLine = document.getElementById('alarm-trend-line');
+    const alarmTrendEventLine = document.getElementById('alarm-trend-event-line');
+    const alarmTrendEventPoint = document.getElementById('alarm-trend-event-point');
+    const alarmTrendEventLabel = document.getElementById('alarm-trend-event-label');
+    const alarmTrendSeries = {
+      temperature: {
+        label: 'Water temperature (\u00B0C)',
+        unit: '\u00B0C',
+        max: 80,
+        ticks: [0, 20, 40, 60, 80],
+        eventTime: '09:30',
+        points: [
+          { time: '08:00', value: 50 }, { time: '08:30', value: 52 },
+          { time: '09:00', value: 54 }, { time: '09:30', value: 58 },
+          { time: '10:00', value: 56 }, { time: '10:30', value: 53 },
+          { time: '11:00', value: 50 }
+        ]
+      },
+      level: {
+        label: 'Water level (%)',
+        unit: '%',
+        max: 100,
+        ticks: [0, 25, 50, 75, 100],
+        eventTime: '10:00',
+        points: [
+          { time: '08:00', value: 44 }, { time: '08:30', value: 48 },
+          { time: '09:00', value: 54 }, { time: '09:30', value: 51 },
+          { time: '10:00', value: 8 }, { time: '10:30', value: 38 },
+          { time: '11:00', value: 62 }
+        ]
+      }
+    };
+
+    function renderAlarmTrend(type) {
+      const series = alarmTrendSeries[type];
+      const plot = { left: 42, right: 360, top: 20, bottom: 144 };
+      const points = series.points.map((point, index) => ({
+        ...point,
+        x: plot.left + index * (plot.right - plot.left) / (series.points.length - 1),
+        y: plot.bottom - point.value / series.max * (plot.bottom - plot.top)
+      }));
+      const linePath = buildHistoryLine(points);
+      const first = points[0];
+      const last = points[points.length - 1];
+      const event = points.find((point) => point.time === series.eventTime);
+
+      alarmTrendMetric.textContent = series.label;
+      alarmTrendChart.setAttribute('aria-label', `${series.label} event trend, ${event.value}${series.unit} at ${event.time}`);
+      alarmTrendChart.querySelectorAll('[data-trend-tick]').forEach((tick) => {
+        tick.textContent = `${series.ticks[Number(tick.dataset.trendTick)]}${series.unit}`;
+      });
+      alarmTrendArea.setAttribute('d', `${linePath} L ${last.x} ${plot.bottom} L ${first.x} ${plot.bottom} Z`);
+      alarmTrendLine.setAttribute('d', linePath);
+      alarmTrendEventLine.setAttribute('x1', String(event.x));
+      alarmTrendEventLine.setAttribute('x2', String(event.x));
+      alarmTrendEventLine.setAttribute('y1', String(event.y));
+      alarmTrendEventLine.setAttribute('y2', String(plot.bottom));
+      alarmTrendEventPoint.setAttribute('cx', String(event.x));
+      alarmTrendEventPoint.setAttribute('cy', String(event.y));
+      alarmTrendEventLabel.setAttribute('x', String(event.x + (event.x > plot.right - 80 ? -8 : 8)));
+      alarmTrendEventLabel.setAttribute('y', String(Math.max(plot.top + 11, event.y - 9)));
+      alarmTrendEventLabel.setAttribute('text-anchor', event.x > plot.right - 80 ? 'end' : 'start');
+      alarmTrendEventLabel.textContent = `${event.value}${series.unit}`;
+    }
+
+    function openAlarmDetails(button) {
+      const details = alarmDetails[button.dataset.alarmType];
+      drawerFields.title.textContent = details.title;
+      drawerFields.marker.className = `alarm-rule-marker ${details.marker}`;
+      drawerFields.summary.textContent = details.summary;
+      drawerFields.time.textContent = `${sampleDateLabel} · ${button.dataset.eventTime}`;
+      drawerFields.value.textContent = button.dataset.eventValue + (button.dataset.alarmType === 'temperature' ? '\u00B0C' : '%');
+      drawerFields.threshold.textContent = details.threshold;
+      drawerFields.current.textContent = details.current;
+      renderAlarmTrend(button.dataset.alarmType);
+      lastAlarmTrigger = button;
+      alarmDrawer.hidden = false;
+      alarmBackdrop.hidden = false;
+      document.body.classList.add('drawer-open');
+      requestAnimationFrame(() => {
+        alarmDrawer.classList.add('is-open');
+        alarmBackdrop.classList.add('is-visible');
+      });
+      alarmDrawerClose.focus();
+    }
+
+    function closeAlarmDetails() {
+      if (alarmDrawer.hidden) return;
+      alarmDrawer.classList.remove('is-open');
+      alarmBackdrop.classList.remove('is-visible');
+      document.body.classList.remove('drawer-open');
+      window.setTimeout(() => {
+        if (alarmDrawer.classList.contains('is-open')) return;
+        alarmDrawer.hidden = true;
+        alarmBackdrop.hidden = true;
+        lastAlarmTrigger?.focus();
+      }, 210);
+    }
+
+    alarmButtons.forEach((button) => button.addEventListener('click', () => openAlarmDetails(button)));
+    alarmDrawerClose.addEventListener('click', closeAlarmDetails);
+    alarmBackdrop.addEventListener('click', closeAlarmDetails);
+    alarmDrawer.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') closeAlarmDetails();
+      else if (event.key === 'Tab') {
+        event.preventDefault();
+        alarmDrawerClose.focus();
+      }
+    });
+    applyHistoryDateRange();
+  </script>
+<script>
+(() => {
+  const root = document.querySelector('.power-panel');
+  if (!root) return;
+  const times = ['08:00', '09:00', '10:00', '11:00'];
+  const transformers = [
+    { name: 'Bat_Tab1', values: [360, 420, 390, 455], color: 'var(--blue-500)' },
+    { name: 'AS1_L01', values: [220, 250, 230, 275], color: 'var(--green-500)' }
+  ];
+  const cards = [...root.querySelectorAll('.kpi-card')];
+  cards[0].querySelector('strong').textContent = '2,600 kWh';
+  cards[1].querySelector('.online').textContent = '2 online';
+  cards[1].querySelector('.offline').textContent = '0 offline';
+  cards[2].querySelector('.online').textContent = '1 online';
+  cards[2].querySelector('.offline').textContent = '0 offline';
+  cards[3].querySelector('strong').textContent = '0.94';
+
+  const heatValues = [580, 670, 620, 730];
+  const heatColors = ['#f4b36a', 'var(--red-500)', '#f4b36a', 'var(--red-500)'];
+  root.querySelectorAll('.heat-cell').forEach((cell, index) => {
+    cell.style.background = heatColors[index];
+    cell.title = heatValues[index] + ' kWh';
+    cell.setAttribute('aria-label', times[index] + ': ' + heatValues[index] + ' kWh');
+  });
+
+  function renderLine(svg, settings) {
+    const width = settings.width;
+    const left = width === 720 ? 34 : 28;
+    const right = width - 12;
+    const top = 24;
+    const bottom = 132;
+    const xs = times.map((_, index) => left + index * (right - left) / (times.length - 1));
+    const y = value => bottom - (value - settings.min) / (settings.max - settings.min) * (bottom - top);
+    const grid = settings.ticks.map((tick, index) => {
+      const py = top + index * (bottom - top) / (settings.ticks.length - 1);
+      return '<path d="M' + left + ' ' + py + 'H' + right + '"/><text x="' + (left - 7) + '" y="' + (py + 3) + '" text-anchor="end">' + settings.labels[index] + '</text>';
+    }).join('');
+    const timeLabels = times.map((time, index) => '<text x="' + xs[index] + '" y="148" text-anchor="middle">' + time + '</text>').join('');
+    const lines = settings.series.map((series, seriesIndex) => {
+      const points = series.values.map((value, index) => ({ x: xs[index], y: y(value), value }));
+      const d = points.map((point, index) => (index ? 'L' : 'M') + point.x.toFixed(1) + ' ' + point.y.toFixed(1)).join(' ');
+      const lineClass = seriesIndex ? 'line-secondary' : 'line-primary';
+      const marks = points.map((point, index) => '<circle cx="' + point.x.toFixed(1) + '" cy="' + point.y.toFixed(1) + '" r="3.5" fill="white" stroke="' + series.color + '" stroke-width="2"><title>' + series.name + ' · ' + times[index] + ' · ' + point.value + (settings.unit ? ' ' + settings.unit : '') + '</title></circle>').join('');
+      return '<path class="' + lineClass + '"' + (seriesIndex ? ' style="stroke:' + series.color + '"' : '') + ' d="' + d + '"/>' + marks;
+    }).join('');
+    svg.setAttribute('aria-label', settings.label);
+    svg.innerHTML = '<g class="gridlines">' + grid.replace(/<text[^>]*>[\s\S]*?<\/text>/g, '') + '</g><g class="axis-labels">' + settings.labels.map((label, index) => { const py = top + index * (bottom - top) / (settings.ticks.length - 1); return '<text x="' + (left - 7) + '" y="' + (py + 3) + '" text-anchor="end">' + label + '</text>'; }).join('') + timeLabels + '</g>' + lines;
+  }
+
+  const chartCards = [...root.querySelectorAll('.chart-grid .chart-card')];
+  chartCards[0].querySelector('.card-heading p').textContent = 'Per transformer · hourly (kWh)';
+  renderLine(chartCards[0].querySelector('svg.chart'), {
+    width: 720, min: 0, max: 600, ticks: [600, 400, 200, 0], labels: ['600', '400', '200', '0'], unit: 'kWh',
+    label: 'Hourly energy consumption in kilowatt-hours for two transformers from 08:00 to 11:00', series: transformers
+  });
+  chartCards[1].querySelector('.card-heading p').textContent = 'Total per transformer · current shift (kWh)';
+  const levelSvg = chartCards[1].querySelector('svg.chart');
+  levelSvg.setAttribute('aria-label', 'Total energy use: Bat_Tab1 1,625 kilowatt-hours, AS1_L01 975 kilowatt-hours');
+  levelSvg.innerHTML = '<g class="gridlines"><path d="M34 24H708M34 78H708M34 132H708"/></g><g class="axis-labels"><text x="26" y="27" text-anchor="end">2,000</text><text x="26" y="81" text-anchor="end">1,000</text><text x="26" y="135" text-anchor="end">0</text><text x="264" y="148" text-anchor="middle">Bat_Tab1</text><text x="564" y="148" text-anchor="middle">AS1_L01</text></g><rect x="224" y="44.3" width="80" height="87.7" rx="5" fill="var(--blue-500)"><title>Bat_Tab1 · 1,625 kWh</title></rect><rect x="524" y="79.4" width="80" height="52.6" rx="5" fill="var(--green-500)"><title>AS1_L01 · 975 kWh</title></rect><g class="axis-labels"><text x="264" y="39" text-anchor="middle">1,625</text><text x="564" y="74" text-anchor="middle">975</text></g>';
+
+  const qualityCards = [...root.querySelectorAll('.power-card')];
+  const harmonicCard = qualityCards[0];
+  harmonicCard.querySelector('.empty-state').remove();
+  harmonicCard.querySelector('.card-heading p').textContent = 'Voltage THD (%)';
+  const harmonicBody = document.createElement('div');
+  harmonicBody.className = 'chart-body';
+  harmonicBody.innerHTML = '<svg class="chart" viewBox="0 0 440 150" preserveAspectRatio="none" role="img"></svg>';
+  harmonicCard.append(harmonicBody);
+  renderLine(harmonicBody.querySelector('svg'), {
+    width: 440, min: 0, max: 5, ticks: [5, 2.5, 0], labels: ['5%', '2.5%', '0%'], unit: '%',
+    label: 'Voltage total harmonic distortion from 08:00 to 11:00',
+    series: [{ name: 'Voltage THD', values: [2.4, 2.7, 2.5, 2.9], color: 'var(--blue-500)' }]
+  });
+  qualityCards[1].querySelector('.card-heading p').textContent = 'Average voltage (V)';
+  renderLine(qualityCards[1].querySelector('svg.chart'), {
+    width: 440, min: 360, max: 420, ticks: [420, 400, 380, 360], labels: ['420', '400', '380', '360'], unit: 'V',
+    label: 'Average voltage in volts from 08:00 to 11:00',
+    series: [{ name: 'Voltage', values: [397, 400, 398, 402], color: 'var(--blue-500)' }]
+  });
+  qualityCards[2].querySelector('.card-heading p').textContent = 'Average current (A)';
+  renderLine(qualityCards[2].querySelector('svg.chart'), {
+    width: 440, min: 0, max: 200, ticks: [200, 150, 100, 50, 0], labels: ['200', '150', '100', '50', '0'], unit: 'A',
+    label: 'Average current in amperes from 08:00 to 11:00',
+    series: [{ name: 'Current', values: [142, 156, 149, 168], color: 'var(--blue-500)' }]
+  });
+
+  const consumers = [...root.querySelectorAll('.consumer-row')];
+  consumers[0].querySelector('.consumer-value').innerHTML = '1,625 kWh <span>62.5%</span>';
+  consumers[0].querySelector('.progress-track i').style.width = '62.5%';
+  consumers[1].querySelector('.consumer-value').innerHTML = '975 kWh <span>37.5%</span>';
+  consumers[1].querySelector('.progress-track i').style.width = '37.5%';
+})();
+</script></body>
+</html>
