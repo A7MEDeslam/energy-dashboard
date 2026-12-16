@@ -426,16 +426,16 @@ button {
 }
 .water-dashboard-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.2fr) minmax(320px, 0.8fr);
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-16);
 }
 .water-card {
-  min-height: 330px;
+  min-height: 350px;
 }
 .tank-card-body {
   display: grid;
-  min-height: 264px;
-  grid-template-columns: minmax(200px, 0.9fr) minmax(180px, 1fr);
+  min-height: 284px;
+  grid-template-columns: minmax(200px, 0.8fr) minmax(180px, 0.72fr) minmax(260px, 1fr);
   align-items: center;
   gap: var(--space-24);
   padding: 20px 24px;
@@ -519,23 +519,17 @@ button {
     inset 0 0 8px rgb(37 78 111 / 24%),
     inset 3px 0 5px rgb(255 255 255 / 78%);
 }
-.tank-water {
+.tank-temperature-liquid {
   position: absolute;
   right: 0;
   bottom: 0;
   left: 0;
-  height: var(--water-level, 62%);
-  border-top: 1px solid #287ca8;
-  background: linear-gradient(
-    90deg,
-    #2788b8 0%,
-    #72c8e2 32%,
-    #4baacd 70%,
-    #247ba9 100%
-  );
+  height: 100%;
+  border-top: 1px solid var(--tank-liquid-edge, #19a96d);
+  background: var(--tank-liquid, linear-gradient(90deg, #078f5b 0%, #58dba2 35%, #1caf71 70%, #05794a 100%));
   box-shadow: inset 0 5px 8px rgb(255 255 255 / 20%);
 }
-.tank-water::before {
+.tank-temperature-liquid::before {
   position: absolute;
   top: -6px;
   left: -1px;
@@ -543,7 +537,7 @@ button {
   height: 12px;
   border: 1px solid rgb(255 255 255 / 70%);
   border-radius: 50%;
-  background: linear-gradient(180deg, #9de3f2, #48a9ce);
+  background: var(--tank-liquid-surface, linear-gradient(180deg, #8cf0c3, #20aa70));
   content: "";
 }
 .water-glint {
@@ -634,13 +628,10 @@ button {
   background: #d8e2eb;
   box-shadow: 0 1px 3px rgb(14 18 27 / 20%);
 }
-.sensor-high {
-  top: 46px;
+.tank-temperature-sensor {
+  top: 104px;
 }
-.sensor-low {
-  top: 164px;
-}
-.tank-level-summary {
+.tank-temperature-summary {
   min-width: 0;
 }
 .metric-label {
@@ -649,7 +640,7 @@ button {
   font-size: 12px;
   font-weight: 550;
 }
-.tank-level-value {
+.tank-temperature-value {
   display: block;
   margin-top: 8px;
   color: var(--text-primary);
@@ -658,34 +649,40 @@ button {
   letter-spacing: -0.04em;
   line-height: 1;
 }
-.tank-level-value span {
+.tank-temperature-value span {
   margin-left: 2px;
   color: var(--slate-500);
   font-size: 22px;
   font-weight: 600;
 }
-.tank-level-summary p {
-  margin: 8px 0 22px;
+.tank-temperature-summary p {
+  margin: 8px 0 0;
   color: var(--slate-500);
   font-size: 12px;
 }
-.tank-level-meter {
-  height: 8px;
-  overflow: hidden;
-  border-radius: var(--radius-full);
-  background: var(--slate-100);
+.temperature-status-panel {
+  min-width: 0;
+  padding: 16px;
+  border: 1px solid var(--slate-100);
+  border-radius: 12px;
+  background: var(--slate-50);
 }
-.tank-level-meter span {
-  display: block;
-  height: 100%;
-  border-radius: inherit;
-  background: linear-gradient(90deg, #58b9d9, #2785c0);
-}
-.tank-level-range {
+.temperature-panel-heading {
   display: flex;
+  align-items: flex-start;
   justify-content: space-between;
-  margin-top: 7px;
-  color: var(--slate-500);
+  gap: 12px;
+  margin-bottom: 14px;
+}
+.temperature-panel-heading h3 {
+  margin: 0;
+  color: var(--text-primary);
+  font-size: 12px;
+  font-weight: 700;
+}
+.temperature-panel-heading p {
+  margin: 3px 0 0;
+  color: var(--text-muted);
   font-size: 10px;
 }
 .temperature-content {
@@ -779,6 +776,34 @@ button {
 .temperature-state-row.is-current {
   border-color: var(--green-200);
   background: var(--green-50);
+}
+.tank-card.is-high {
+  --tank-liquid-edge: #dc3545;
+  --tank-liquid: linear-gradient(90deg, #c91f3a 0%, #ff7c70 35%, #ef3d52 70%, #b91532 100%);
+  --tank-liquid-surface: linear-gradient(180deg, #ffaaa0, #ed4054);
+}
+.tank-card.is-cold {
+  --tank-liquid-edge: #277fc9;
+  --tank-liquid: linear-gradient(90deg, #176bb5 0%, #73c6ff 35%, #3a91dc 70%, #115d9e 100%);
+  --tank-liquid-surface: linear-gradient(180deg, #a7dcff, #438fd3);
+}
+.tank-card.is-high .temperature-status {
+  border-color: #fecaca;
+  color: var(--red-500);
+  background: #fff1f2;
+}
+.tank-card.is-cold .temperature-status {
+  border-color: #bfdbfe;
+  color: #2563a9;
+  background: #eff6ff;
+}
+.temperature-state-row.high-state.is-current {
+  border-color: #fecaca;
+  background: #fff1f2;
+}
+.temperature-state-row.cold-state.is-current {
+  border-color: #bfdbfe;
+  background: #eff6ff;
 }
 .temperature-thermometer {
   position: relative;
@@ -1697,6 +1722,14 @@ button {
     width: 100%;
   }
 }
+@media (max-width: 1100px) {
+  .tank-card-body {
+    grid-template-columns: minmax(200px, 0.9fr) minmax(190px, 1fr);
+  }
+  .temperature-status-panel {
+    grid-column: 1 / -1;
+  }
+}
 @media (max-width: 900px) {
   :root {
     --sidebar-width: 68px;
@@ -1781,7 +1814,7 @@ button {
     min-width: 520px;
   }
   .tank-card-body {
-    grid-template-columns: 1fr;
+    grid-template-rows: 1fr;
     gap: 8px;
     padding: 18px;
   }

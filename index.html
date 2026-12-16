@@ -89,62 +89,48 @@
           </div>
 
           <div class="water-dashboard-grid">
-            <!--
-            <article class="card water-card tank-card" aria-labelledby="water-tank-title">
+            <article class="card water-card tank-card" aria-labelledby="water-tank-title" data-temperature="50">
               <div class="card-heading">
-                <div><h2 id="water-tank-title">Water Tank</h2><p>Current fill level</p></div>
+                <div><h2 id="water-tank-title">Water Tank</h2><p>Current water temperature</p></div>
               </div>
               <div class="tank-card-body">
                 <div class="tank-illustration">
-                  <div class="tank-visual" style="--water-level: 62%" role="img" aria-label="Water tank filled to 62 percent">
+                  <div class="tank-visual" role="img" aria-label="Water tank at 50 degrees Celsius">
                     <div class="tank-supports" aria-hidden="true"><span></span><span></span></div>
                     <div class="tank-vessel" aria-hidden="true">
                       <div class="tank-window">
-                        <div class="tank-water"><span class="water-glint"></span></div>
+                        <div class="tank-temperature-liquid"><span class="water-glint"></span></div>
                       </div>
                     </div>
-                    <div class="tank-sensor sensor-high" aria-hidden="true"><i></i><span>SENS HIGH</span></div>
-                    <div class="tank-sensor sensor-low" aria-hidden="true"><i></i><span>SENS LOW</span></div>
+                    <div class="tank-sensor tank-temperature-sensor" aria-hidden="true"><i></i><span>TEMP SENSOR</span></div>
                   </div>
                 </div>
-                <div class="tank-level-summary">
-                  <span class="metric-label">Tank level</span>
-                  <strong class="tank-level-value">62<span>%</span></strong>
-                  <p>of tank capacity</p>
-                  <div class="tank-level-meter" role="img" aria-label="62 percent of tank capacity"><span style="width: 62%"></span></div>
-                  <div class="tank-level-range"><span>0%</span><span>100%</span></div>
+                <div class="tank-temperature-summary">
+                  <span class="metric-label">Current temperature</span>
+                  <strong class="tank-temperature-value" data-temperature-value>50<span>&deg;C</span></strong>
+                  <p data-temperature-description>Normal · Ideal range 45-55&deg;C</p>
                 </div>
-              </div>
-            </article>
-            -->
-
-            <article class="card water-card temperature-card" aria-labelledby="water-temperature-title">
-              <div class="card-heading">
-                <div><h2 id="water-temperature-title">Water Temperature</h2><p>Temperature status by range</p></div>
-              </div>
-              <div class="temperature-content">
-                <div class="temperature-reading">
-                  <div>
-                    <span class="metric-label">Current temperature</span>
-                    <strong class="temperature-value">50<span>&deg;C</span></strong>
+                <section class="temperature-status-panel" aria-labelledby="water-temperature-title">
+                  <div class="temperature-panel-heading">
+                    <div><h3 id="water-temperature-title">Water Temperature</h3><p>Temperature status by range</p></div>
+                    <span class="temperature-status" data-temperature-status>Normal</span>
                   </div>
-                  <span class="temperature-status">Normal</span>
-                </div>
-                <div class="temperature-gauge-layout">
-                  <div class="temperature-state-list" aria-label="Temperature ranges">
-                    <div class="temperature-state-row high-state"><span class="temperature-state-dot"></span><span><strong>High</strong><small>Above 55&deg;C</small></span></div>
-                    <div class="temperature-state-row normal-state is-current"><span class="temperature-state-dot"></span><span><strong>Normal</strong><small>45-55&deg;C</small></span></div>
-                    <div class="temperature-state-row cold-state"><span class="temperature-state-dot"></span><span><strong>Cold</strong><small>Below 45&deg;C</small></span></div>
-                  </div>
-                  <div class="temperature-thermometer" role="img" aria-label="Temperature is 50 degrees Celsius in the normal range">
-                    <div class="temperature-thermometer-scale">
-                      <span class="thermometer-zone high-zone"></span>
-                      <span class="thermometer-zone normal-zone"></span>
-                      <span class="thermometer-zone cold-zone"></span>
+                  <div class="temperature-gauge-layout">
+                    <div class="temperature-state-list" aria-label="Temperature ranges">
+                      <div class="temperature-state-row high-state"><span class="temperature-state-dot"></span><span><strong>High</strong><small>Above 55&deg;C</small></span></div>
+                      <div class="temperature-state-row normal-state is-current"><span class="temperature-state-dot"></span><span><strong>Normal</strong><small>45-55&deg;C</small></span></div>
+                      <div class="temperature-state-row cold-state"><span class="temperature-state-dot"></span><span><strong>Cold</strong><small>Below 45&deg;C</small></span></div>
                     </div>
-                    <span class="temperature-thermometer-marker"></span>
+                    <div class="temperature-thermometer" role="img" aria-label="Temperature is 50 degrees Celsius in the normal range">
+                      <div class="temperature-thermometer-scale">
+                        <span class="thermometer-zone high-zone"></span>
+                        <span class="thermometer-zone normal-zone"></span>
+                        <span class="thermometer-zone cold-zone"></span>
+                      </div>
+                      <span class="temperature-thermometer-marker"></span>
+                    </div>
                   </div>
-                </div>
+                </section>
               </div>
             </article>
           </div>
@@ -202,7 +188,7 @@
 
             <article class="card tank-alarms-card" aria-labelledby="tank-alarms-title">
                 <div class="card-heading">
-                <div><h2 id="tank-alarms-title">Tank Alarms</h2><p>High temperature and low-level events</p></div>
+                <div><h2 id="tank-alarms-title">Tank Alarms</h2><p>High and low temperature events</p></div>
                 <span class="alarm-count"><i></i>0 Active</span>
               </div>
               <div class="tank-alarm-list">
@@ -212,11 +198,11 @@
                   <span class="alarm-state-resolved">Resolved</span>
                   <small class="alarm-event-reading">Event value <strong>58&deg;C</strong></small>
                 </button>
-                <button class="tank-alarm-row tank-alarm-button" type="button" data-alarm-type="level" data-event-time="10:00" data-event-value="8">
-                  <span class="alarm-rule-marker level-marker"></span>
-                  <span class="alarm-rule-copy"><strong>Low water level</strong><span>10:00 · At or below 10%</span></span>
+                <button class="tank-alarm-row tank-alarm-button" type="button" data-alarm-type="low-temperature" data-event-time="10:00" data-event-value="42">
+                  <span class="alarm-rule-marker temperature-marker"></span>
+                  <span class="alarm-rule-copy"><strong>Low temperature</strong><span>10:00 · Below 45&deg;C</span></span>
                   <span class="alarm-state-resolved">Resolved</span>
-                  <small class="alarm-event-reading">Event value <strong>8%</strong></small>
+                  <small class="alarm-event-reading">Event value <strong>42&deg;C</strong></small>
                 </button>
               </div>
               <p class="alarm-instruction-note">Select an alarm to view its details</p>
@@ -309,7 +295,7 @@
     <section class="alarm-trend-card" aria-labelledby="alarm-trend-heading">
       <div class="alarm-trend-header">
         <h3 id="alarm-trend-heading">Event trend</h3>
-        <span id="alarm-trend-metric">Water level (%)</span>
+        <span id="alarm-trend-metric">Water temperature (&deg;C)</span>
       </div>
       <svg class="alarm-trend-chart" id="alarm-trend-chart" viewBox="0 0 380 190" role="img" aria-label="Alarm event trend">
         <defs>
@@ -322,11 +308,11 @@
           <path d="M42 20H360M42 51H360M42 82H360M42 113H360M42 144H360"/>
         </g>
         <g class="alarm-trend-y-labels">
-          <text data-trend-tick="4" x="35" y="23" text-anchor="end">100%</text>
-          <text data-trend-tick="3" x="35" y="54" text-anchor="end">75%</text>
-          <text data-trend-tick="2" x="35" y="85" text-anchor="end">50%</text>
-          <text data-trend-tick="1" x="35" y="116" text-anchor="end">25%</text>
-          <text data-trend-tick="0" x="35" y="147" text-anchor="end">0%</text>
+          <text data-trend-tick="4" x="35" y="23" text-anchor="end">80&deg;C</text>
+          <text data-trend-tick="3" x="35" y="54" text-anchor="end">60&deg;C</text>
+          <text data-trend-tick="2" x="35" y="85" text-anchor="end">40&deg;C</text>
+          <text data-trend-tick="1" x="35" y="116" text-anchor="end">20&deg;C</text>
+          <text data-trend-tick="0" x="35" y="147" text-anchor="end">0&deg;C</text>
         </g>
         <g class="alarm-trend-x-labels">
           <text x="42" y="163" text-anchor="middle">08:00</text>
@@ -423,6 +409,28 @@
       { time: '11:00', value: 50 }
     ];
 
+    function setTankTemperature(value) {
+      const tankCard = document.querySelector('.tank-card');
+      const status = value > 55 ? 'High' : value < 45 ? 'Cold' : 'Normal';
+      const description = status === 'High'
+        ? 'High · Above the ideal range of 45-55°C'
+        : status === 'Cold'
+          ? 'Cold · Below the ideal range of 45-55°C'
+          : 'Normal · Ideal range 45-55°C';
+
+      tankCard.dataset.temperature = String(value);
+      tankCard.classList.toggle('is-high', status === 'High');
+      tankCard.classList.toggle('is-cold', status === 'Cold');
+      document.querySelector('[data-temperature-value]').innerHTML = `${value}<span>°C</span>`;
+      document.querySelector('[data-temperature-description]').textContent = description;
+      document.querySelector('[data-temperature-status]').textContent = status;
+      document.querySelector('.tank-visual').setAttribute('aria-label', `Water tank at ${value} degrees Celsius, ${status.toLowerCase()}`);
+      document.querySelector('.temperature-thermometer').setAttribute('aria-label', `Temperature is ${value} degrees Celsius, ${status.toLowerCase()}`);
+      document.querySelectorAll('.temperature-state-row').forEach((row) => {
+        row.classList.toggle('is-current', row.classList.contains(`${status.toLowerCase()}-state`));
+      });
+    }
+
     function buildHistoryLine(points) {
       if (!points.length) return '';
       let path = `M ${points[0].x} ${points[0].y}`;
@@ -446,6 +454,7 @@
       const first = points[0];
       const last = points[points.length - 1];
       renderedHistoryPoints = points;
+      setTankTemperature(last.value);
 
       historyChart.setAttribute('aria-label', `Tank temperature, sample readings from ${first.value} degrees Celsius at ${first.time} to ${last.value} degrees Celsius at ${last.time}`);
       historyValueLabel.textContent = `${last.value}\u00B0C`;
@@ -564,15 +573,15 @@
         summary: 'The tank temperature exceeded the high-temperature threshold. The reading later returned to the normal range.',
         threshold: 'Above 55\u00B0C',
         current: '50\u00B0C',
-        value: '58\u00B0C'
+        unit: '\u00B0C'
       },
-      level: {
-        title: 'Low water level',
-        marker: 'level-marker',
-        summary: 'The tank level dropped below the low-level threshold. The level later recovered.',
-        threshold: 'At or below 10%',
-        current: '62%',
-        value: '8%'
+      'low-temperature': {
+        title: 'Low temperature',
+        marker: 'temperature-marker',
+        summary: 'The tank temperature dropped below the low-temperature threshold. The reading later returned to the normal range.',
+        threshold: 'Below 45\u00B0C',
+        current: '50\u00B0C',
+        unit: '\u00B0C'
       }
     };
     const drawerFields = {
@@ -605,17 +614,17 @@
           { time: '11:00', value: 50 }
         ]
       },
-      level: {
-        label: 'Water level (%)',
-        unit: '%',
-        max: 100,
-        ticks: [0, 25, 50, 75, 100],
+      'low-temperature': {
+        label: 'Water temperature (\u00B0C)',
+        unit: '\u00B0C',
+        max: 80,
+        ticks: [0, 20, 40, 60, 80],
         eventTime: '10:00',
         points: [
-          { time: '08:00', value: 44 }, { time: '08:30', value: 48 },
-          { time: '09:00', value: 54 }, { time: '09:30', value: 51 },
-          { time: '10:00', value: 8 }, { time: '10:30', value: 38 },
-          { time: '11:00', value: 62 }
+          { time: '08:00', value: 50 }, { time: '08:30', value: 48 },
+          { time: '09:00', value: 47 }, { time: '09:30', value: 45 },
+          { time: '10:00', value: 42 }, { time: '10:30', value: 46 },
+          { time: '11:00', value: 50 }
         ]
       }
     };
@@ -658,7 +667,7 @@
       drawerFields.marker.className = `alarm-rule-marker ${details.marker}`;
       drawerFields.summary.textContent = details.summary;
       drawerFields.time.textContent = `${sampleDateLabel} · ${button.dataset.eventTime}`;
-      drawerFields.value.textContent = button.dataset.eventValue + (button.dataset.alarmType === 'temperature' ? '\u00B0C' : '%');
+      drawerFields.value.textContent = button.dataset.eventValue + details.unit;
       drawerFields.threshold.textContent = details.threshold;
       drawerFields.current.textContent = details.current;
       renderAlarmTrend(button.dataset.alarmType);
