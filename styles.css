@@ -781,12 +781,16 @@ button {
   --tank-liquid-edge: #dc3545;
   --tank-liquid: linear-gradient(90deg, #c91f3a 0%, #ff7c70 35%, #ef3d52 70%, #b91532 100%);
   --tank-liquid-surface: linear-gradient(180deg, #ffaaa0, #ed4054);
+  --tank-status-color: var(--red-500);
 }
 .tank-card.is-cold {
   --tank-liquid-edge: #277fc9;
   --tank-liquid: linear-gradient(90deg, #176bb5 0%, #73c6ff 35%, #3a91dc 70%, #115d9e 100%);
   --tank-liquid-surface: linear-gradient(180deg, #a7dcff, #438fd3);
+  --tank-status-color: #2563a9;
 }
+.tank-card.is-high .temperature-thermometer-marker { top: 16%; }
+.tank-card.is-cold .temperature-thermometer-marker { top: 84%; }
 .tank-card.is-high .temperature-status {
   border-color: #fecaca;
   color: var(--red-500);
@@ -858,7 +862,7 @@ button {
   height: 10px;
   border: 2px solid var(--white);
   border-radius: 50%;
-  background: var(--green-500);
+  background: var(--tank-status-color, var(--green-500));
   box-shadow: 0 1px 4px rgb(14 18 27 / 25%);
   content: "";
   transform: translate(-50%, -50%);
