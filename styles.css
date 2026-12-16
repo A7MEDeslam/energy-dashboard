@@ -959,17 +959,17 @@ button {
 }
 .tank-history-line {
   fill: none;
-  stroke: #2785c0;
+  stroke: #d89245;
   stroke-width: 3;
   stroke-linecap: round;
 }
 .tank-history-points circle {
   fill: var(--white);
-  stroke: #2785c0;
+  stroke: #d89245;
   stroke-width: 2.5;
 }
 .tank-history-points circle.is-hovered {
-  fill: #2785c0;
+  fill: #d89245;
   stroke: var(--white);
   stroke-width: 3;
 }
@@ -983,7 +983,7 @@ button {
   display: none;
 }
 .tank-history-value-label {
-  fill: #176a9d;
+  fill: #a86a2d;
   font-family: Inter, "Segoe UI", Arial, sans-serif;
   font-size: 15px;
   font-weight: 700;

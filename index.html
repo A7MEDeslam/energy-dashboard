@@ -150,8 +150,8 @@
           <div class="water-bottom-grid">
             <article class="card tank-history-card" aria-labelledby="tank-history-title">
               <div class="card-heading">
-                <div><h2 id="tank-history-title">Tank Level History</h2><p>Fill level over time</p></div>
-                <div class="trend-current-value"><span></span><small id="tank-history-current-label">Current</small><strong id="tank-history-current">62%</strong></div>
+                <div><h2 id="tank-history-title">Tank Temperature History</h2><p>Temperature over time</p></div>
+                <div class="trend-current-value"><span></span><small id="tank-history-current-label">Current</small><strong id="tank-history-current">50&deg;C</strong></div>
               </div>
               <div class="tank-history-filter-bar">
                 <div class="history-date-range">
@@ -161,33 +161,33 @@
                 <span class="history-range-note">Readings available: today only</span>
               </div>
               <div class="tank-history-chart-wrap">
-                <svg id="tank-history-chart" class="tank-history-chart" viewBox="0 0 800 280" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Sample tank level trend from 44 percent at 08:00 to 62 percent at 11:00">
+                <svg id="tank-history-chart" class="tank-history-chart" viewBox="0 0 800 280" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Sample tank temperature trend from 46 degrees Celsius at 08:00 to 50 degrees Celsius at 11:00">
                 <defs>
                   <linearGradient id="tank-history-gradient" x1="0" x2="0" y1="0" y2="1">
-                    <stop offset="0%" stop-color="#2785C0" stop-opacity=".20"/>
-                    <stop offset="100%" stop-color="#2785C0" stop-opacity="0"/>
+                    <stop offset="0%" stop-color="#EBAF63" stop-opacity=".20"/>
+                    <stop offset="100%" stop-color="#EBAF63" stop-opacity="0"/>
                   </linearGradient>
                 </defs>
                 <g class="gridlines">
                   <path d="M70 28H784M70 76H784M70 124H784M70 172H784M70 220H784"/>
                 </g>
                 <g class="axis-labels">
-                  <text data-y-tick="4" x="56" y="31" text-anchor="end">100%</text>
-                  <text data-y-tick="3" x="56" y="79" text-anchor="end">75%</text>
-                  <text data-y-tick="2" x="56" y="127" text-anchor="end">50%</text>
-                  <text data-y-tick="1" x="56" y="175" text-anchor="end">25%</text>
-                  <text data-y-tick="0" x="56" y="223" text-anchor="end">0%</text>
+                  <text data-y-tick="4" x="56" y="31" text-anchor="end">60&deg;C</text>
+                  <text data-y-tick="3" x="56" y="79" text-anchor="end">55&deg;C</text>
+                  <text data-y-tick="2" x="56" y="127" text-anchor="end">50&deg;C</text>
+                  <text data-y-tick="1" x="56" y="175" text-anchor="end">45&deg;C</text>
+                  <text data-y-tick="0" x="56" y="223" text-anchor="end">40&deg;C</text>
                   <text x="70" y="245" text-anchor="middle">08:00</text>
                   <text x="308" y="245" text-anchor="middle">09:00</text>
                   <text x="546" y="245" text-anchor="middle">10:00</text>
                   <text x="784" y="245" text-anchor="middle">11:00</text>
                 </g>
-                <text class="tank-history-axis-title" id="tank-history-y-title" x="18" y="124" text-anchor="middle" transform="rotate(-90 18 124)">Fill level (%)</text>
+                <text class="tank-history-axis-title" id="tank-history-y-title" x="18" y="124" text-anchor="middle" transform="rotate(-90 18 124)">Temperature (&deg;C)</text>
                 <text class="tank-history-axis-title" x="427" y="272" text-anchor="middle">Time</text>
                 <path class="tank-history-area" id="tank-history-area"></path>
                 <path class="tank-history-line" id="tank-history-line"></path>
                 <line class="tank-history-hover-line" id="tank-history-hover-line" hidden></line>
-                <text class="tank-history-value-label" id="tank-history-value-label" x="774" y="86" text-anchor="end">62%</text>
+                <text class="tank-history-value-label" id="tank-history-value-label" x="774" y="86" text-anchor="end">50&deg;C</text>
                 <g class="tank-history-points" id="tank-history-points"></g>
               </svg>
                 <div class="tank-chart-tooltip" id="tank-chart-tooltip" role="tooltip" hidden>
@@ -414,11 +414,11 @@
     historyFrom.value = sampleDate;
     historyTo.value = sampleDate;
     historyRangeNote.textContent = `Readings available: ${sampleDateLabel} only`;
-    const tankLevelReadings = [
-      { time: '08:00', value: 44 }, { time: '08:30', value: 48 },
-      { time: '09:00', value: 54 }, { time: '09:30', value: 51 },
-      { time: '10:00', value: 57 }, { time: '10:30', value: 59 },
-      { time: '11:00', value: 62 }
+    const tankTemperatureReadings = [
+      { time: '08:00', value: 46 }, { time: '08:30', value: 47 },
+      { time: '09:00', value: 49 }, { time: '09:30', value: 48 },
+      { time: '10:00', value: 49 }, { time: '10:30', value: 51 },
+      { time: '11:00', value: 50 }
     ];
 
     function buildHistoryLine(points) {
@@ -435,18 +435,18 @@
 
     function renderHistory() {
       const plot = historyPlot;
-      const points = tankLevelReadings.map((point, index) => ({
+      const points = tankTemperatureReadings.map((point, index) => ({
         ...point,
-        x: plot.left + index * (plot.right - plot.left) / (tankLevelReadings.length - 1),
-        y: plot.bottom - point.value / 100 * (plot.bottom - plot.top)
+        x: plot.left + index * (plot.right - plot.left) / (tankTemperatureReadings.length - 1),
+        y: plot.bottom - (point.value - 40) / 20 * (plot.bottom - plot.top)
       }));
       const linePath = buildHistoryLine(points);
       const first = points[0];
       const last = points[points.length - 1];
       renderedHistoryPoints = points;
 
-      historyChart.setAttribute('aria-label', `Tank fill level, sample readings from ${first.value} percent at ${first.time} to ${last.value} percent at ${last.time}`);
-      historyValueLabel.textContent = `${last.value}%`;
+      historyChart.setAttribute('aria-label', `Tank temperature, sample readings from ${first.value} degrees Celsius at ${first.time} to ${last.value} degrees Celsius at ${last.time}`);
+      historyValueLabel.textContent = `${last.value}\u00B0C`;
       historyValueLabel.setAttribute('y', String(Math.max(plot.top + 16, last.y - 13)));
       historyArea.setAttribute('d', `${linePath} L ${last.x} ${plot.bottom} L ${first.x} ${plot.bottom} Z`);
       historyLine.setAttribute('d', linePath);
@@ -458,10 +458,10 @@
         circle.setAttribute('cy', String(point.y));
         circle.setAttribute('r', '4');
         circle.setAttribute('tabindex', '0');
-        circle.setAttribute('aria-label', `${sampleDateLabel}, ${point.time}, ${point.value} percent`);
+        circle.setAttribute('aria-label', `${sampleDateLabel}, ${point.time}, ${point.value} degrees Celsius`);
         circle.dataset.time = point.time;
         const tooltip = document.createElementNS(svgNamespace, 'title');
-        tooltip.textContent = `${sampleDateLabel} · ${point.time} · ${point.value}%`;
+        tooltip.textContent = `${sampleDateLabel} · ${point.time} · ${point.value}\u00B0C`;
         circle.append(tooltip);
         circle.addEventListener('focus', () => showChartTooltip(point));
         circle.addEventListener('blur', hideChartTooltip);
@@ -486,7 +486,7 @@
         anchorY = screenPoint.y;
       }
       chartTooltipTime.textContent = `${sampleDateLabel} · ${point.time}`;
-      chartTooltipValue.textContent = `Tank level: ${point.value}%`;
+      chartTooltipValue.textContent = `Temperature: ${point.value}\u00B0C`;
       chartTooltip.hidden = false;
       const tooltipRect = chartTooltip.getBoundingClientRect();
       const maxLeft = Math.max(8, wrapperRect.width - tooltipRect.width - 8);
